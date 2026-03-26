@@ -1,0 +1,28 @@
+name: Broken Workflow
+
+on:
+  push:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@main
+
+      - name: Missing uses and run
+        env:
+          SOME_VAR: hello
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: nonexistent-job
+    steps:
+      - name: Deploy
+        run: echo "deploy"
+
+  inject-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dangerous step
+        run: echo "${{ github.event.issue.title }}"
